@@ -2,7 +2,7 @@
 <package format="2">
 	<name>panda_mact_controller</name>
 	<version>1.0.0</version>
-	<description>panda_controllers provides some ROS controllers for using Franka Emika Panda robots with ros_control. In this repository the Modified Adaptive Computed Torque control is implemented.</description>
+	<description>panda_mact_controller provides some ROS controllers for using Franka Emika Panda robots with ros_control. In this repository the Modified Adaptive Computed Torque control is implemented.</description>
 	<maintainer email="giorgio.simonini@phd.unipi.it">Giorgio Simonini</maintainer>
 	<license>Apache 2.0</license>
 
@@ -41,6 +41,6 @@
 	<exec_depend>yaml-cpp</exec_depend>
 
 	<export>
-		<controller_interface plugin="${prefix}/panda_controllers_plugin.xml"/>
+		<controller_interface plugin="${prefix}/panda_mact_controller_plugin.xml"/>
 	</export>
 </package>

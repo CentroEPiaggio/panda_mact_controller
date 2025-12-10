@@ -1,8 +1,8 @@
 //various library on which we work on
 #include <pluginlib/class_list_macros.h>
-#include <panda_controllers/backstepping.h> //library of the Backstepping
+#include <panda_mact_controller/backstepping.h> //library of the Backstepping
 
-namespace panda_controllers{
+namespace panda_mact_controller{
 
 bool Backstepping::init(hardware_interface::RobotHW* robot_hw, ros::NodeHandle& node_handle)
 { 
@@ -135,10 +135,10 @@ bool Backstepping::init(hardware_interface::RobotHW* robot_hw, ros::NodeHandle& 
 
 	/*Start command subscriber and advertise */
 
-	this->sub_command_ = node_handle.subscribe<panda_controllers::desTrajEE> ("/controller/command_cartesian", 1, &Backstepping::setCommandCB, this);   //it verify with the callback that the command has been received
-	this->sub_flag_update_ = node_handle.subscribe<panda_controllers::flag> ("/controller/adaptiveFlag", 1, &Backstepping::setFlagUpdate, this);   //it verify with the callback that the command has been received
-	this->pub_err_ = node_handle.advertise<panda_controllers::log_adaptive_cartesian> ("/controller/logging", 1);
-	this->pub_config_ = node_handle.advertise<panda_controllers::point> ("/controller/current_config", 1);
+	this->sub_command_ = node_handle.subscribe<panda_mact_controller::desTrajEE> ("/controller/command_cartesian", 1, &Backstepping::setCommandCB, this);   //it verify with the callback that the command has been received
+	this->sub_flag_update_ = node_handle.subscribe<panda_mact_controller::flag> ("/controller/adaptiveFlag", 1, &Backstepping::setFlagUpdate, this);   //it verify with the callback that the command has been received
+	this->pub_err_ = node_handle.advertise<panda_mact_controller::log_adaptive_cartesian> ("/controller/logging", 1);
+	this->pub_config_ = node_handle.advertise<panda_mact_controller::point> ("/controller/current_config", 1);
 	
 	/* Initialize regressor object */
 
@@ -373,14 +373,14 @@ Eigen::Matrix<double, NJ, 1> Backstepping::saturateTorqueRate(
 	return tau_d_saturated;
 }
 
-void Backstepping::setCommandCB(const panda_controllers::desTrajEE::ConstPtr& msg)
+void Backstepping::setCommandCB(const panda_mact_controller::desTrajEE::ConstPtr& msg)
 {
  	ee_pos_cmd << msg->position.x, msg->position.y, msg->position.z;
 	ee_vel_cmd << msg->velocity.x, msg->velocity.y, msg->velocity.z;
 	ee_acc_cmd << msg->acceleration.x, msg->acceleration.y, msg->acceleration.z;
 }
 
-void Backstepping::setFlagUpdate(const panda_controllers::flag::ConstPtr& msg){
+void Backstepping::setFlagUpdate(const panda_mact_controller::flag::ConstPtr& msg){
 	update_param_flag = msg->flag;
 }
 
@@ -393,7 +393,7 @@ void Backstepping::fillMsg(boost::array<double, N>& msg_, const Eigen::VectorXd&
     }
 }
 
-void Backstepping::fillMsgLink(panda_controllers::link_params &msg_, const Eigen::VectorXd& data_) {
+void Backstepping::fillMsgLink(panda_mact_controller::link_params &msg_, const Eigen::VectorXd& data_) {
     
     msg_.mass = data_[0];
 	msg_.m_CoM_x = data_[1];
@@ -409,4 +409,4 @@ void Backstepping::fillMsgLink(panda_controllers::link_params &msg_, const Eigen
 
 }
 
-PLUGINLIB_EXPORT_CLASS(panda_controllers::Backstepping, controller_interface::ControllerBase);
+PLUGINLIB_EXPORT_CLASS(panda_mact_controller::Backstepping, controller_interface::ControllerBase);

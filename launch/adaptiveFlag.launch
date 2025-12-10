@@ -3,7 +3,7 @@
 <launch>
     
     <group ns="controller">
-        <node pkg="panda_controllers" type="adaptiveFlag_node" name="adaptiveFlag_name" output="screen" />
+        <node pkg="panda_mact_controller" type="adaptiveFlag_node" name="adaptiveFlag_name" output="screen" />
     </group>
 
 </launch>

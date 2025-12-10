@@ -2,9 +2,9 @@
 <!-- launch rosbag and command -->
 <launch>
 
-	<rosparam command="load" 	file="$(find panda_controllers)/config/panda_controllers_default.yaml" />
+	<rosparam command="load" 	file="$(find panda_mact_controller)/config/panda_mact_controller_default.yaml" />
     <!-- load -->
-    <arg name="yaml_file"   default="$(find panda_controllers)/config/homing.yaml" />
+    <arg name="yaml_file"   default="$(find panda_mact_controller)/config/homing.yaml" />
     
     <!-- flag -->
     <arg name="command_cartesian"   default="true" />
@@ -19,7 +19,7 @@
     <arg name="t4"      value="/controller/logging"/>
     <arg name="topics"  value="$(arg t1) $(arg t2) $(arg t3) $(arg t4)"/>
    
-    <arg name="bag_path"    default="$(find panda_controllers)/rosbag"/>
+    <arg name="bag_path"    default="$(find panda_mact_controller)/rosbag"/>
     <arg name="bag_name"    default="$(arg bag_path)/LAB_CT_1"/>
     <arg name="duration"    default="65"/>
     
@@ -36,11 +36,11 @@
     
     <group ns="controller">
         <rosparam command="load" file="$(arg yaml_file)" />
-        <node pkg="panda_controllers" type="adaptiveFlag_node" name="adaptiveFlag_name" output="screen" if="$(arg flag_node)" />
-        <node pkg="panda_controllers" type="command_joints_node" name="command_joints_node" output="screen" if="$(arg homing)" />
+        <node pkg="panda_mact_controller" type="adaptiveFlag_node" name="adaptiveFlag_name" output="screen" if="$(arg flag_node)" />
+        <node pkg="panda_mact_controller" type="command_joints_node" name="command_joints_node" output="screen" if="$(arg homing)" />
     </group>
 
-    <include file="$(find panda_controllers)/launch/command.launch" if="$(arg command_cartesian)" >
+    <include file="$(find panda_mact_controller)/launch/command.launch" if="$(arg command_cartesian)" >
         <arg name="controller_name" value="computed_torque_controller" />
         <arg name="clik"            value="$(arg clik)" />
         <arg name="flag_node"       value="$(arg flag_node)" />

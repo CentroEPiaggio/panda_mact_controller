@@ -21,18 +21,18 @@ Here you can find a modified version of the adaptive computed torque control tha
 ## Installation
 As every ROS package you have to compile it:
 
-1. Clone the `panda_controllers` branch `adaptive_throw` to your Catkin Workspace, e.g. `~/catkin_ws`:
+1. Clone the `panda_mact_controller` repository to your Catkin Workspace, e.g. `~/catkin_ws`:
    ```
    cd ~/catkin_ws/src
-   git clone --branch adaptive_throw https://github.com/CentroEPiaggio/panda_controllers.git
+   git clone https://github.com/CentroEPiaggio/panda_mact_controller.git
    ```
 
 1. Compile the package using `catkin`:
    ```
    cd ~/catkin_ws
-   catkin_make
+   catkin build
    ```
 
 ## Running Controllers
 
-* In [launch](./launch/) folder there is a launch file related to the spawning of controller `panda_controllers_sim.launch`, that is useful to set type of controller in gazebo and rviz visualization. If you want set up controllores in real robot you can use the file `controller.launch`
+* In [launch](./launch/) folder there is a launch file related to the spawning of controller `panda_mact_controller_sim.launch`, that is useful to set type of controller in gazebo and rviz visualization. If you want set up controllores in real robot you can use the file `controller.launch`

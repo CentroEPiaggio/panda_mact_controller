@@ -3,7 +3,7 @@
 
 #include "ros/ros.h"
 
-#include "panda_controllers/flag.h"
+#include "panda_mact_controller/flag.h"
 
 
 typedef Eigen::Vector3d vec3d;
@@ -22,9 +22,9 @@ int main(int argc, char **argv)
 	ros::Rate loop_rate(frequency); // 100 Hz,10 volte più lento del controllore
 	
 	/* Publisher */
-	ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_controllers::flag>("/controller/adaptiveFlag", 1);
+	ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_mact_controller::flag>("/controller/adaptiveFlag", 1);
 
-	panda_controllers::flag msg_update_flag;
+	panda_mact_controller::flag msg_update_flag;
 
 	ros::Time t;
 	// ros::Duration(1.0).sleep();

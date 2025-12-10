@@ -1,12 +1,12 @@
 //various library on which we work on
 #include <pluginlib/class_list_macros.h>
-#include <panda_controllers/slotine_OS.h> //library of the Slotine_OS 
+#include <panda_mact_controller/slotine_OS.h> //library of the Slotine_OS 
 #include <ros/package.h>
 #include "utils/utils_cartesian.h"
-#include "panda_controllers/point.h"
-#include "panda_controllers/desTrajEE.h"
+#include "panda_mact_controller/point.h"
+#include "panda_mact_controller/desTrajEE.h"
 
-namespace panda_controllers{
+namespace panda_mact_controller{
 
     // Definisco funzione oggetto thuderpanda per inizializzare il nodo di controllo
     bool Slotine_OS::init(hardware_interface::RobotHW* robot_hw, ros::NodeHandle& node_handle)
@@ -79,7 +79,7 @@ namespace panda_controllers{
 
 		// - thunder init - //
 		// get absolute path to franka_conf.yaml file
-		std::string package_path = ros::package::getPath("panda_controllers");
+		std::string package_path = ros::package::getPath("panda_mact_controller");
 		std::string path_conf = package_path + "/config/thunder/franka.yaml";
 		std::string path_par_REG = package_path + "/config/thunder/franka_par_REG.yaml";
 		frankaRobot.load_conf(path_conf);
@@ -141,13 +141,13 @@ namespace panda_controllers{
         q_dot_limit << 2.175, 2.175, 2.175, 2.175, 2.61, 2.61, 2.61; 
 
         /*Start command subscriber and publisher */
-		this->sub_command_ = node_handle.subscribe<panda_controllers::desTrajEE> ("/controller/command_cartesian", 1, &Slotine_OS::setCommandCB, this);
+		this->sub_command_ = node_handle.subscribe<panda_mact_controller::desTrajEE> ("/controller/command_cartesian", 1, &Slotine_OS::setCommandCB, this);
         // this->sub_command_ = node_handle.subscribe<sensor_msgs::JointState> ("/controller/command_joints", 1, &Slotine_OS::setCommandCB, this);
-        this->sub_flag_update_ = node_handle.subscribe<panda_controllers::flag> ("/controller/adaptiveFlag", 1, &Slotine_OS::setFlagUpdate, this);
+        this->sub_flag_update_ = node_handle.subscribe<panda_mact_controller::flag> ("/controller/adaptiveFlag", 1, &Slotine_OS::setFlagUpdate, this);
         
-        this->pub_log_joints = node_handle.advertise<panda_controllers::log_adaptive_joints> ("/controller/logging_joints", 1);
-		this->pub_log_cartesian = node_handle.advertise<panda_controllers::log_adaptive_cartesian> ("/controller/logging", 1); //Public error variables and tau
-        this->pub_config_ = node_handle.advertise<panda_controllers::point>("/controller/current_config", 1); //dà informazione sulla configurazione usata
+        this->pub_log_joints = node_handle.advertise<panda_mact_controller::log_adaptive_joints> ("/controller/logging_joints", 1);
+		this->pub_log_cartesian = node_handle.advertise<panda_mact_controller::log_adaptive_cartesian> ("/controller/logging", 1); //Public error variables and tau
+        this->pub_config_ = node_handle.advertise<panda_mact_controller::point>("/controller/current_config", 1); //dà informazione sulla configurazione usata
 
         return true;
     }
@@ -581,11 +581,11 @@ namespace panda_controllers{
 
     // }
 
-    void Slotine_OS::setFlagUpdate(const panda_controllers::flag::ConstPtr& msg){
+    void Slotine_OS::setFlagUpdate(const panda_mact_controller::flag::ConstPtr& msg){
         update_param_flag = msg->flag;
     }
 
-	void Slotine_OS::setCommandCB(const panda_controllers::desTrajEE::ConstPtr& msg){
+	void Slotine_OS::setCommandCB(const panda_mact_controller::desTrajEE::ConstPtr& msg){
 		ee_pos_cmd << msg->position.x, msg->position.y, msg->position.z;
 		ee_vel_cmd << msg->velocity.x, msg->velocity.y, msg->velocity.z;
 		ee_acc_cmd << msg->acceleration.x, msg->acceleration.y, msg->acceleration.z;
@@ -599,7 +599,7 @@ namespace panda_controllers{
         }
     }
 
-    void Slotine_OS::fillMsgLink(panda_controllers::link_params &msg_, const Eigen::VectorXd& data_) {      
+    void Slotine_OS::fillMsgLink(panda_mact_controller::link_params &msg_, const Eigen::VectorXd& data_) {      
         msg_.mass = data_[0];
         msg_.m_CoM_x = data_[1];
         msg_.m_CoM_y = data_[2];
@@ -615,4 +615,4 @@ namespace panda_controllers{
     }
 
 }
-PLUGINLIB_EXPORT_CLASS(panda_controllers::Slotine_OS, controller_interface::ControllerBase);
+PLUGINLIB_EXPORT_CLASS(panda_mact_controller::Slotine_OS, controller_interface::ControllerBase);
