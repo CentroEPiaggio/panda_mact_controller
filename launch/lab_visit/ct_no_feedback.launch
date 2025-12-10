@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<!-- to use computed_torque_controller on real panda -->
+<launch>
+
+  <arg name="robot_ip" default="172.16.0.104"/>
+  <arg name="load_gripper" default="false" />
+
+  <include file="$(find franka_control)/launch/franka_control.launch" >
+    <arg name="robot_ip" value="$(arg robot_ip)" />
+    <arg name="load_gripper" value="$(arg load_gripper)" />
+  </include>
+
+  <!-- set controller -->
+	<arg name="controller_name" 	default= "computed_torque_mod_controller" /> <!-- backstepping_controller, computed_torque_controller, computed_torque_mod_controller, CT_mod_controller_OS, slotine_controller -->
+
+  <!-- load initial guess parameters -->
+  <group ns="controller">
+    <rosparam command="load" 	file="$(find panda_mact_controller)/config/lab_visit/inertial_DH_REG.yaml" />
+  </group>
+
+  <!-- load controller parameters -->
+  <rosparam command="load" file="$(find panda_mact_controller)/config/lab_visit/no_feedback.yaml" />
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="$(arg controller_name)"/>
+
+</launch>
