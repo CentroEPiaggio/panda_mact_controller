@@ -11,7 +11,7 @@
     <arg name="t4"      value="/controller/logging"/>
     <arg name="topics"  value="$(arg t1) $(arg t2) $(arg t3) $(arg t4)"/>
    
-    <arg name="bag_path"    default="$(find panda_controllers)/bagfiles/bag"/>
+    <arg name="bag_path"    default="$(find panda_mact_controller)/bagfiles/bag"/>
     <arg name="bag_name"    default="$(arg bag_path)/throw1"/>
     <arg name="duration"    default="600"/>
     <node pkg="rosbag" type="record" name="bag_recorder" output="screen"  args="--duration=$(arg duration) -O $(arg bag_name) $(arg topics)" if="$(arg record_rosbag)" />

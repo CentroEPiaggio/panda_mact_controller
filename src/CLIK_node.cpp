@@ -9,8 +9,8 @@
 
 #include <sensor_msgs/JointState.h>
 
-#include "panda_controllers/point.h"
-#include "panda_controllers/desTrajEE.h"
+#include "panda_mact_controller/point.h"
+#include "panda_mact_controller/desTrajEE.h"
 
 #include "utils/thunder_franka.h"
 #include "utils/utils_cartesian.h"
@@ -39,7 +39,7 @@ std::unique_ptr<franka_hw::FrankaStateHandle> state_handle2_;
 franka::RobotState robot_state2;
 
 /* Obtain end-effector pose */
-void desPoseCallback(const panda_controllers::desTrajEE::ConstPtr& msg);
+void desPoseCallback(const panda_mact_controller::desTrajEE::ConstPtr& msg);
 
 /* flag */
 bool start = false;
@@ -55,7 +55,7 @@ int main(int argc, char **argv)
 	ros::Publisher pub_des_jointState = node_handle.advertise<sensor_msgs::JointState>("/controller/command_joints", 1000);
 	
 	/* Subscriber */
-	ros::Subscriber sub_des_pose = node_handle.subscribe<panda_controllers::desTrajEE>("/controller/command_cartesian", 1, &desPoseCallback);
+	ros::Subscriber sub_des_pose = node_handle.subscribe<panda_mact_controller::desTrajEE>("/controller/command_cartesian", 1, &desPoseCallback);
 
 	/* Message for /computed_torque_controller/command */
 	sensor_msgs::JointState clik;
@@ -211,7 +211,7 @@ int main(int argc, char **argv)
 	return 0;
 }
 
-void desPoseCallback(const panda_controllers::desTrajEE::ConstPtr& msg){
+void desPoseCallback(const panda_mact_controller::desTrajEE::ConstPtr& msg){
 
     ee_pos_cmd << msg->position.x, msg->position.y, msg->position.z;
     ee_vel_cmd << msg->velocity.x, msg->velocity.y, msg->velocity.z;

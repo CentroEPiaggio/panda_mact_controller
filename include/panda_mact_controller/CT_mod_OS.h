@@ -23,13 +23,13 @@
 //Ros Message
 #include <sensor_msgs/JointState.h>
 #include <geometry_msgs/WrenchStamped.h>
-#include "panda_controllers/point.h"
-#include "panda_controllers/desTrajEE.h"
-#include "panda_controllers/link_params.h"
-#include "panda_controllers/log_adaptive_cartesian.h"
-#include "panda_controllers/flag.h"
-#include "panda_controllers/rpy.h"
-#include "panda_controllers/impedanceGain.h"
+#include "panda_mact_controller/point.h"
+#include "panda_mact_controller/desTrajEE.h"
+#include "panda_mact_controller/link_params.h"
+#include "panda_mact_controller/log_adaptive_cartesian.h"
+#include "panda_mact_controller/flag.h"
+#include "panda_mact_controller/rpy.h"
+#include "panda_mact_controller/impedanceGain.h"
 
 // #include "utils/ThunderPanda.h"
 #include "utils/thunder_franka.h"
@@ -56,7 +56,7 @@
 
 // double objective_wrapper(const std::vector<double> &x, std::vector<double> &grad, void *data);
 
-namespace panda_controllers
+namespace panda_mact_controller
 {
 
 class CTModOS : public controller_interface::MultiInterfaceController<franka_hw::FrankaModelInterface,
@@ -319,11 +319,11 @@ private:
     /* Message */   
     template <size_t N>
     void fillMsg(boost::array<double, N>& msg_, const Eigen::VectorXd& data_);
-    void fillMsgLink(panda_controllers::link_params &msg_, const Eigen::VectorXd& data_);
+    void fillMsgLink(panda_mact_controller::link_params &msg_, const Eigen::VectorXd& data_);
 
-	panda_controllers::log_adaptive_cartesian msg_log;
-    panda_controllers::point msg_config;
-    // panda_controllers::udata msg_joints;
+	panda_mact_controller::log_adaptive_cartesian msg_log;
+    panda_mact_controller::point msg_config;
+    // panda_mact_controller::udata msg_joints;
 
 
 };

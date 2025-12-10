@@ -1,13 +1,13 @@
 #include <ros/ros.h>
 #include <visualization_msgs/Marker.h>
 #include <geometry_msgs/Point.h>
-#include "panda_controllers/point.h"
+#include "panda_mact_controller/point.h"
 #include <eigen3/Eigen/Core>
 
 Eigen::Vector3d pose_EE;
 bool init_start = false;
 
-void configCallback(const panda_controllers::point::ConstPtr& msg) {
+void configCallback(const panda_mact_controller::point::ConstPtr& msg) {
     
     double EE_x, EE_y, EE_z;
 	
@@ -27,8 +27,8 @@ int main(int argc, char** argv) {
     ros::Publisher vanishing_pub = node_handle.advertise<visualization_msgs::Marker>("vanishing_marker", 1);
     ros::Publisher marker_pub = node_handle.advertise<visualization_msgs::Marker>("trajectory_marker", 1);
     
-    ros::Subscriber config_sub = node_handle.subscribe<panda_controllers::point>("/controller/current_config", 1, &configCallback);   
-    // ros::Subscriber config_sub = node_handle.subscribe<panda_controllers::point>("/controller/current_config", 1, &configCallback);
+    ros::Subscriber config_sub = node_handle.subscribe<panda_mact_controller::point>("/controller/current_config", 1, &configCallback);   
+    // ros::Subscriber config_sub = node_handle.subscribe<panda_mact_controller::point>("/controller/current_config", 1, &configCallback);
     
     visualization_msgs::Marker total_traj;
     total_traj.header.frame_id = "panda_link0";

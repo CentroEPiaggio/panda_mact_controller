@@ -8,7 +8,7 @@ joint_names_arr: &jointNames
     - panda_joint7
 
 computed_torque_controller:
-    type: panda_controllers/ComputedTorque
+    type: panda_mact_controller/ComputedTorque
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000
@@ -32,7 +32,7 @@ computed_torque_controller:
     Pout: [-0.005, -0.005, -0.005, -0.005, -0.005, -0.005, -0.005]
 
 computed_torque_mod_controller:
-    type: panda_controllers/ComputedTorqueMod
+    type: panda_mact_controller/ComputedTorqueMod
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000
@@ -50,7 +50,7 @@ computed_torque_mod_controller:
     update_param: false
 
 slotine_controller:
-    type: panda_controllers/Slotine
+    type: panda_mact_controller/Slotine
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000
@@ -63,7 +63,7 @@ slotine_controller:
     update_param: false
 
 slotine_controller_OS:
-    type: panda_controllers/Slotine_OS
+    type: panda_mact_controller/Slotine_OS
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000
@@ -76,7 +76,7 @@ slotine_controller_OS:
     update_param: false
 
 CT_mod_controller_OS:
-    type: panda_controllers/CTModOS
+    type: panda_mact_controller/CTModOS
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000
@@ -108,7 +108,7 @@ CT_mod_controller_OS:
     update_param: false
    
 backstepping_controller:
-    type: panda_controllers/Backstepping
+    type: panda_mact_controller/Backstepping
     arm_id: panda
     joint_names: *jointNames
     cutoff_frequency: 1000

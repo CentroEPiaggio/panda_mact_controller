@@ -8,9 +8,9 @@
 #include <cstdlib>
 #include <signal.h>
 
-#include "panda_controllers/point.h"
-#include "panda_controllers/desTrajEE.h"
-#include "panda_controllers/flag.h"
+#include "panda_mact_controller/point.h"
+#include "panda_mact_controller/desTrajEE.h"
+#include "panda_mact_controller/flag.h"
 
 // #include "utils/ThunderPanda.h"
 #include "utils/utils_cartesian.h"
@@ -33,7 +33,7 @@ struct SinusoidParameters {
 
 void computeTrajectory(const SinusoidParameters& params, double t, Eigen::VectorXd& positions, Eigen::VectorXd& velocities, Eigen::VectorXd& accelerations);
 
-void poseCallback(const panda_controllers::pointConstPtr& msg);
+void poseCallback(const panda_mact_controller::pointConstPtr& msg);
 /* End-effector current position */
 vec3d pose_EE;
 vec3d pose_EE_start;
@@ -53,13 +53,13 @@ int main(int argc, char **argv)
 
     /* Publisher */
 	ros::Publisher pub_des_jointState = node_handle.advertise<sensor_msgs::JointState>("/controller/command_joints", 1); 
-    ros::Publisher pub_flag_joints = node_handle.advertise<panda_controllers::flag>("/controller/jointsFlag", 1);
+    ros::Publisher pub_flag_joints = node_handle.advertise<panda_mact_controller::flag>("/controller/jointsFlag", 1);
 
     /* Subscriber */
-	ros::Subscriber sub_pose = node_handle.subscribe<panda_controllers::point>("/controller/current_config", 1, &poseCallback);
+	ros::Subscriber sub_pose = node_handle.subscribe<panda_mact_controller::point>("/controller/current_config", 1, &poseCallback);
 
     sensor_msgs::JointState command;
-    panda_controllers::flag flag_joints;
+    panda_mact_controller::flag flag_joints;
     command.position.resize(NJ);
     command.velocity.resize(NJ);
     command.effort.resize(NJ);
@@ -120,7 +120,7 @@ int main(int argc, char **argv)
     return 0;
 }
 
-void poseCallback(const panda_controllers::pointConstPtr& msg){
+void poseCallback(const panda_mact_controller::pointConstPtr& msg){
 
 	double EE_x, EE_y, EE_z;
 	

@@ -2,15 +2,15 @@
 <!-- Launch command_joints_node -->
 <launch>
 
-    <arg name="package"     default="panda_controllers" />
+    <arg name="package"     default="panda_mact_controller" />
     
     <!-- flag -->
     <arg name="lab"         value="true"/>
     
     <!-- load -->
-    <arg name="yaml_file"   default="$(find panda_controllers)/config/homing.yaml" />
+    <arg name="yaml_file"   default="$(find panda_mact_controller)/config/homing.yaml" />
     
-    <!-- <include file="$(find panda_controllers)/launch/computed_torque_controller.launch" if="$(arg lab)"/> -->
+    <!-- <include file="$(find panda_mact_controller)/launch/computed_torque_controller.launch" if="$(arg lab)"/> -->
     
     <group ns="controller">
         <rosparam command="load" file="$(arg yaml_file)" />

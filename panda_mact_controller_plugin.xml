@@ -1,0 +1,39 @@
+<library path="lib/libpanda_mact_controller">
+  
+	<class name="panda_mact_controller/ComputedTorque" type="panda_mact_controller::ComputedTorque" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Computed Torque controller.
+		</description>
+	</class>
+
+	<class name="panda_mact_controller/ComputedTorqueMod" type="panda_mact_controller::ComputedTorqueMod" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Computed Torque controller modified.
+		</description>
+	</class>
+
+	<class name="panda_mact_controller/CTModOS" type="panda_mact_controller::CTModOS" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Computed Torque controller modified operative space.
+		</description>
+	</class>
+
+	<class name="panda_mact_controller/Slotine" type="panda_mact_controller::Slotine" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Slotine controller.
+		</description>
+	</class>
+
+	<class name="panda_mact_controller/Slotine_OS" type="panda_mact_controller::Slotine_OS" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Slotine controller operative space.
+		</description>
+	</class>
+
+	<class name="panda_mact_controller/Backstepping" type="panda_mact_controller::Backstepping" base_class_type="controller_interface::ControllerBase">
+		<description>
+			Backstepping controller.
+		</description>
+	</class>
+
+</library>

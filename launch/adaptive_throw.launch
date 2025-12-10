@@ -1,20 +1,20 @@
 <?xml version="1.0" ?>
 <!-- Launch throwing for backstepping or computed_torque-->
 <launch>
-    <arg name="package"         default="panda_controllers" />
+    <arg name="package"         default="panda_mact_controller" />
     
     <!-- set -->
     <!-- <arg name="hand_namespace" default="/robot/gripper"/> -->
 
     <!-- flags -->
-	<arg name="yaml_file1" default="$(find panda_controllers)/config/trajectory_param.yaml" />
+	<arg name="yaml_file1" default="$(find panda_mact_controller)/config/trajectory_param.yaml" />
     <rosparam command="load" file="$(arg yaml_file1)" />
-	<arg name="yaml_file2" default="$(find panda_controllers)/config/adaptive_throw.yaml" />
+	<arg name="yaml_file2" default="$(find panda_mact_controller)/config/adaptive_throw.yaml" />
 	<rosparam command="load" file="$(arg yaml_file2)" />
 
-	<node pkg="panda_controllers"  name="adaptive_throw" type="adaptive_throw" output="screen"/>
+	<node pkg="panda_mact_controller"  name="adaptive_throw" type="adaptive_throw" output="screen"/>
 
-    <include file="$(find panda_controllers)/launch/rosbag_throw.launch">
+    <include file="$(find panda_mact_controller)/launch/rosbag_throw.launch">
         <arg name="record_rosbag" value="false" />
     </include>
 

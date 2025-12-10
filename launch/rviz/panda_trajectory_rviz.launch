@@ -2,7 +2,7 @@
 <!-- launch trajectory_rviz -->
 <launch>
 
-    <arg name="package"         default="panda_controllers" />
+    <arg name="package"         default="panda_mact_controller" />
     <arg name="node_name"       default="trajectory_rviz" />
     <arg name="controller_name" default="computed_torque_mod_controller" />
 

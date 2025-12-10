@@ -7,14 +7,14 @@
 #include <signal.h>
 
 #include <geometry_msgs/PoseStamped.h>
-#include "panda_controllers/desTrajEE.h"
-#include "panda_controllers/flag.h"
-#include "panda_controllers/rpy.h"
-#include "panda_controllers/impedanceGain.h"
+#include "panda_mact_controller/desTrajEE.h"
+#include "panda_mact_controller/flag.h"
+#include "panda_mact_controller/rpy.h"
+#include "panda_mact_controller/impedanceGain.h"
 
 #include "ros/ros.h"
-// #include "panda_controllers/CommandParams.h"
-// #include "panda_controllers/Commands.h"
+// #include "panda_mact_controller/CommandParams.h"
+// #include "panda_mact_controller/Commands.h"
 
 #include <sstream>
 
@@ -399,7 +399,7 @@ int main(int argc, char **argv)
 	rpy_cartesian.angular_acc.setZero();
 
 	// ----- Subscriber and Publishers ----- //
-	// ros::Publisher pub_traj = node_handle.advertise<panda_controllers::Commands>(robot_name + "/computed_torque_controller/command", 1000);
+	// ros::Publisher pub_traj = node_handle.advertise<panda_mact_controller::Commands>(robot_name + "/computed_torque_controller/command", 1000);
 	ros::Subscriber sub_joints =  node_handle.subscribe<sensor_msgs::JointState>(robot_name + "/franka_state_controller/joint_states", 1, &jointsCallback);
 	ros::Subscriber sub_franka = node_handle.subscribe<franka_msgs::FrankaState>(robot_name + "/franka_state_controller/franka_states", 1, &frankaCallback);
 	// ros::Subscriber sub_pose =  node_handle.subscribe("/franka_state_controller/franka_ee_pose", 1, &poseCallback);
@@ -407,23 +407,23 @@ int main(int argc, char **argv)
 	pub_hand_qbh2 = node_handle.advertise<trajectory_msgs::JointTrajectory>("/robot/gripper/qbhand2m1/control/qbhand2m1_synergies_trajectory_controller/command", 1);
 
 	ros::Publisher pub_error = node_handle.advertise<franka_msgs::ErrorRecoveryActionGoal>(robot_name + "/franka_control/error_recovery/goal", 1);
-	ros::Publisher pub_traj_cartesian = node_handle.advertise<panda_controllers::desTrajEE>("/controller/command_cartesian", 1);
-	ros::Publisher pub_rpy = node_handle.advertise<panda_controllers::rpy>("/controller/command_rpy", 1);
+	ros::Publisher pub_traj_cartesian = node_handle.advertise<panda_mact_controller::desTrajEE>("/controller/command_cartesian", 1);
+	ros::Publisher pub_rpy = node_handle.advertise<panda_mact_controller::rpy>("/controller/command_rpy", 1);
 	// ros::Publisher pub_cmd_joints = node_handle.advertise<sensor_msgs::JointState>("/controller/command_joints", 1);
-	ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_controllers::flag>("/controller/adaptiveFlag", 1);
-	ros::Publisher pub_impedanceGains = node_handle.advertise<panda_controllers::impedanceGain>("/controller/impedanceGains", 1);
+	ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_mact_controller::flag>("/controller/adaptiveFlag", 1);
+	ros::Publisher pub_impedanceGains = node_handle.advertise<panda_mact_controller::impedanceGain>("/controller/impedanceGains", 1);
 	ros::Publisher pub_cmd_joints = node_handle.advertise<sensor_msgs::JointState>("/controller/command_joints", 1);
-	// ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_controllers::flag>("/controller/adaptiveFlag", 1);
-	ros::Publisher pub_flag_joints = node_handle.advertise<panda_controllers::flag>("/controller/jointsFlag", 1);
-	ros::Publisher pub_flag_resetAdp = node_handle.advertise<panda_controllers::flag>("/controller/resetFlag", 1);
+	// ros::Publisher pub_flagAdaptive = node_handle.advertise<panda_mact_controller::flag>("/controller/adaptiveFlag", 1);
+	ros::Publisher pub_flag_joints = node_handle.advertise<panda_mact_controller::flag>("/controller/jointsFlag", 1);
+	ros::Publisher pub_flag_resetAdp = node_handle.advertise<panda_mact_controller::flag>("/controller/resetFlag", 1);
 
 	// ----- Messages ----- //
-	panda_controllers::flag adaptive_flag_msg;
-	panda_controllers::flag joints_flag_msg;
-	panda_controllers::flag newAdp_flag_msg;
-	panda_controllers::desTrajEE traj_msg;
-	panda_controllers::rpy rpy_msg;
-	panda_controllers::impedanceGain gains_msg;
+	panda_mact_controller::flag adaptive_flag_msg;
+	panda_mact_controller::flag joints_flag_msg;
+	panda_mact_controller::flag newAdp_flag_msg;
+	panda_mact_controller::desTrajEE traj_msg;
+	panda_mact_controller::rpy rpy_msg;
+	panda_mact_controller::impedanceGain gains_msg;
 	sensor_msgs::JointState traj_joints_msg;
 
 	/*Resizie*/

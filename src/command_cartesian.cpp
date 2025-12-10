@@ -8,8 +8,8 @@
 #include <signal.h>
 
 //#include <geometry_msgs/Point.h>
-#include "panda_controllers/point.h"
-#include "panda_controllers/desTrajEE.h"
+#include "panda_mact_controller/point.h"
+#include "panda_mact_controller/desTrajEE.h"
 #include "utils/gen_traj_fun.h"
 
 typedef Eigen::Vector3d vec3d;
@@ -41,7 +41,7 @@ double duration
 vec3d position_t, velocity_t, acceleration_t;
 
 /* Obtain end-effector pose */
-void poseCallback(const panda_controllers::pointConstPtr& msg);
+void poseCallback(const panda_mact_controller::pointConstPtr& msg);
 
 /* Trajectories */
 void lissajous  (const double dt_, const vec3d p0);
@@ -57,13 +57,13 @@ int main(int argc, char **argv)
 	ros::Rate loop_rate(frequency); 
 	
 	/* Publisher */
-	ros::Publisher pub_cmd_cartesian = node_handle.advertise<panda_controllers::desTrajEE>("/controller/command_cartesian", 1);
+	ros::Publisher pub_cmd_cartesian = node_handle.advertise<panda_mact_controller::desTrajEE>("/controller/command_cartesian", 1);
 	
 	/* Subscriber */
-	ros::Subscriber sub_pose = node_handle.subscribe<panda_controllers::point>("/controller/current_config", 1, &poseCallback);
+	ros::Subscriber sub_pose = node_handle.subscribe<panda_mact_controller::point>("/controller/current_config", 1, &poseCallback);
 
 	/* Message for /backstepping_controller/command */
-	panda_controllers::desTrajEE msg_cartesian;
+	panda_mact_controller::desTrajEE msg_cartesian;
 
     if (!node_handle.getParam("lissajous/ampX", ampX) ||
 		!node_handle.getParam("lissajous/ampY", ampY) ||
@@ -162,7 +162,7 @@ int main(int argc, char **argv)
 	return 0;
 }
 
-void poseCallback(const panda_controllers::pointConstPtr& msg){
+void poseCallback(const panda_mact_controller::pointConstPtr& msg){
 
 	double EE_x, EE_y, EE_z;
 	

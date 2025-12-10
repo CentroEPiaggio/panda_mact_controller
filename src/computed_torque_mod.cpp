@@ -1,9 +1,9 @@
 //various library on which we work on
 #include <pluginlib/class_list_macros.h>
-#include <panda_controllers/computed_torque_mod.h> //library of the computed torque 
+#include <panda_mact_controller/computed_torque_mod.h> //library of the computed torque 
 #include <ros/package.h>
 
-namespace panda_controllers{
+namespace panda_mact_controller{
 
     // Definisco funzione oggetto thuderpanda per inizializzare il nodo di controllo
     bool ComputedTorqueMod::init(hardware_interface::RobotHW* robot_hw, ros::NodeHandle& node_handle)
@@ -107,7 +107,7 @@ namespace panda_controllers{
 
 		// - thunder init - //
 		// get absolute path to franka_conf.yaml file
-		std::string package_path = ros::package::getPath("panda_controllers");
+		std::string package_path = ros::package::getPath("panda_mact_controller");
 		std::string path_conf = package_path + "/config/thunder/franka.yaml";
 		std::string path_par_REG = package_path + "/config/thunder/franka_par_REG.yaml";
 		frankaRobot.load_conf(path_conf);
@@ -161,10 +161,10 @@ namespace panda_controllers{
 
         /*Start command subscriber and publisher */
         this->sub_command_ = node_handle.subscribe<sensor_msgs::JointState> ("/controller/command_joints", 1, &ComputedTorqueMod::setCommandCB, this);   //it verify with the callback(setCommandCB) that the command joint has been received
-        this->sub_flag_update_ = node_handle.subscribe<panda_controllers::flag> ("/controller/adaptiveFlag", 1, &ComputedTorqueMod::setFlagUpdate, this);
+        this->sub_flag_update_ = node_handle.subscribe<panda_mact_controller::flag> ("/controller/adaptiveFlag", 1, &ComputedTorqueMod::setFlagUpdate, this);
         
-        this->pub_err_ = node_handle.advertise<panda_controllers::log_adaptive_joints> ("/controller/logging", 1); //dà informazione a topic loggin l'errore che si commette 
-        this->pub_config_ = node_handle.advertise<panda_controllers::point>("/controller/current_config", 1); //dà informazione sulla configurazione usata
+        this->pub_err_ = node_handle.advertise<panda_mact_controller::log_adaptive_joints> ("/controller/logging", 1); //dà informazione a topic loggin l'errore che si commette 
+        this->pub_config_ = node_handle.advertise<panda_mact_controller::point>("/controller/current_config", 1); //dà informazione sulla configurazione usata
 
         /* Initialize regressor object (oggetto thunderpanda) */
         // frankaRobot.init(NJ);
@@ -487,7 +487,7 @@ namespace panda_controllers{
 
     }
 
-    void ComputedTorqueMod::setFlagUpdate(const panda_controllers::flag::ConstPtr& msg){
+    void ComputedTorqueMod::setFlagUpdate(const panda_mact_controller::flag::ConstPtr& msg){
         update_param_flag = msg->flag;
     }
 
@@ -500,7 +500,7 @@ namespace panda_controllers{
         }
     }
 
-    void ComputedTorqueMod::fillMsgLink(panda_controllers::link_params &msg_, const Eigen::VectorXd& data_) {      
+    void ComputedTorqueMod::fillMsgLink(panda_mact_controller::link_params &msg_, const Eigen::VectorXd& data_) {      
         msg_.mass = data_[0];
         msg_.m_CoM_x = data_[1];
         msg_.m_CoM_y = data_[2];
@@ -516,4 +516,4 @@ namespace panda_controllers{
     }
 
 }
-PLUGINLIB_EXPORT_CLASS(panda_controllers::ComputedTorqueMod, controller_interface::ControllerBase);
+PLUGINLIB_EXPORT_CLASS(panda_mact_controller::ComputedTorqueMod, controller_interface::ControllerBase);

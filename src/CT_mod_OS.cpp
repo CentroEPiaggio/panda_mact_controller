@@ -2,12 +2,12 @@
 // - tau_J_d è zero se il robot è bloccato ed è la coppia mandata al franka senza la gravità
 
 #include <pluginlib/class_list_macros.h>
-#include <panda_controllers/CT_mod_OS.h> //library of the computed torque 
+#include <panda_mact_controller/CT_mod_OS.h> //library of the computed torque 
 #include <ros/package.h>
 #include <signal.h>
 
 using namespace std;
-namespace panda_controllers{
+namespace panda_mact_controller{
 
 	bool CTModOS::init(hardware_interface::RobotHW* robot_hw, ros::NodeHandle& node_handle)
 	{
@@ -166,7 +166,7 @@ namespace panda_controllers{
 
 		// - thunder init - //
 		// get absolute path to franka_conf.yaml file
-		std::string package_path = ros::package::getPath("panda_controllers");
+		std::string package_path = ros::package::getPath("panda_mact_controller");
 		std::string path_conf = package_path + "/config/thunder/franka.yaml";
 		std::string path_par_REG = package_path + "/config/thunder/franka_par_REG.yaml";
 		frankaRobot.load_conf(path_conf);
@@ -220,19 +220,19 @@ namespace panda_controllers{
 		tau_limit << 87, 87, 87, 87, 12, 12, 12;
 		
 		/*Start command subscriber and publisher */
-		this->sub_command_ = node_handle.subscribe<panda_controllers::desTrajEE> ("/controller/command_cartesian", 1, &CTModOS::setCommandCB, this);   //it verify with the callback(setCommandCB) that the command joint has been received
-		this->sub_flag_update_ = node_handle.subscribe<panda_controllers::flag> ("/controller/adaptiveFlag", 1, &CTModOS::setFlagUpdate, this); // Set adaptive_flag to true  
+		this->sub_command_ = node_handle.subscribe<panda_mact_controller::desTrajEE> ("/controller/command_cartesian", 1, &CTModOS::setCommandCB, this);   //it verify with the callback(setCommandCB) that the command joint has been received
+		this->sub_flag_update_ = node_handle.subscribe<panda_mact_controller::flag> ("/controller/adaptiveFlag", 1, &CTModOS::setFlagUpdate, this); // Set adaptive_flag to true  
 		// this->sub_command_j_ = node_handle.subscribe<sensor_msgs::JointState> ("/controller/command_joints", 1, &CTModOS::setCommandCBJ, this);
-		// this->sub_flag_opt_ = node_handle.subscribe<panda_controllers::flag>("/controller/optFlag", 1, &CTModOS::setFlagJoints, this);
+		// this->sub_flag_opt_ = node_handle.subscribe<panda_mact_controller::flag>("/controller/optFlag", 1, &CTModOS::setFlagJoints, this);
 		// this->sub_joints =  node_handle.subscribe<sensor_msgs::JointState>("/franka_state_controller/joint_states", 1, &CTModOS::jointsCallbackT, this);
-		this->sub_impedance_gains_ = node_handle.subscribe<panda_controllers::impedanceGain>("/controller/impedanceGains", 1, &CTModOS::setGains, this);
-		this->sub_command_rpy_ = node_handle.subscribe<panda_controllers::rpy>("/controller/command_rpy", 1, &CTModOS::setRPYcmd, this);
-		this->sub_flag_resetAdp = node_handle.subscribe<panda_controllers::flag>("/controller/resetFlag", 1,&CTModOS::setResetFlag, this);
+		this->sub_impedance_gains_ = node_handle.subscribe<panda_mact_controller::impedanceGain>("/controller/impedanceGains", 1, &CTModOS::setGains, this);
+		this->sub_command_rpy_ = node_handle.subscribe<panda_mact_controller::rpy>("/controller/command_rpy", 1, &CTModOS::setRPYcmd, this);
+		this->sub_flag_resetAdp = node_handle.subscribe<panda_mact_controller::flag>("/controller/resetFlag", 1,&CTModOS::setResetFlag, this);
 		/*Topic for Fest*/
 		this->sub_Fext_ = node_handle.subscribe<geometry_msgs::WrenchStamped>("/franka_state_controller/F_ext", 1, &CTModOS::callbackFext, this);
 
-		this->pub_err_ = node_handle.advertise<panda_controllers::log_adaptive_cartesian> ("/controller/logging", 1); //Public error variables and tau
-		this->pub_config_ = node_handle.advertise<panda_controllers::point>("/controller/current_config", 1); //Public Xi,dot_XI,ddot_XI
+		this->pub_err_ = node_handle.advertise<panda_mact_controller::log_adaptive_cartesian> ("/controller/logging", 1); //Public error variables and tau
+		this->pub_config_ = node_handle.advertise<panda_mact_controller::point>("/controller/current_config", 1); //Public Xi,dot_XI,ddot_XI
 		
 		/*Initialize Stack Procedure*/
 		// l = 0;
@@ -665,7 +665,7 @@ namespace panda_controllers{
 		return tau_d_saturated;
 	}
 
-	void CTModOS::setCommandCB(const panda_controllers::desTrajEE::ConstPtr& msg)
+	void CTModOS::setCommandCB(const panda_mact_controller::desTrajEE::ConstPtr& msg)
 	{
 		ee_pos_cmd << msg->position.x, msg->position.y, msg->position.z;
 		ee_vel_cmd << msg->velocity.x, msg->velocity.y, msg->velocity.z;
@@ -679,7 +679,7 @@ namespace panda_controllers{
 	// 	ddq_opt = Eigen::Map<const Eigen::Matrix<double, 7, 1>>((msg->effort).data());
 	// }
 
-	void CTModOS::setGains(const panda_controllers::impedanceGain::ConstPtr& msg)
+	void CTModOS::setGains(const panda_mact_controller::impedanceGain::ConstPtr& msg)
 	{
 		for(int i = 0; i<DOF; ++i){
 			Kp(i,i) = msg->stiffness[i];
@@ -688,7 +688,7 @@ namespace panda_controllers{
 		}    
 	}
 
-	void CTModOS::setRPYcmd(const panda_controllers::rpy::ConstPtr& msg){
+	void CTModOS::setRPYcmd(const panda_mact_controller::rpy::ConstPtr& msg){
 		// ee_rot_cmd << msg->roll, msg->pitch, msg->yaw;
 		// if(update_opt_flag == false){
 			// ee_rot_cmd = 
@@ -746,15 +746,15 @@ namespace panda_controllers{
 	// 	return T0n;
 	// }
 
-	void CTModOS::setFlagUpdate(const panda_controllers::flag::ConstPtr& msg){
+	void CTModOS::setFlagUpdate(const panda_mact_controller::flag::ConstPtr& msg){
 		update_param_flag = msg->flag;
 	}
 	
-	// void CTModOS::setFlagJoints(const panda_controllers::flag::ConstPtr& msg){
+	// void CTModOS::setFlagJoints(const panda_mact_controller::flag::ConstPtr& msg){
 	// 	update_opt_flag = msg->flag;
 	// }
 
-	void CTModOS::setResetFlag(const panda_controllers::flag::ConstPtr& msg){
+	void CTModOS::setResetFlag(const panda_mact_controller::flag::ConstPtr& msg){
 		reset_adp_flag = msg->flag;
 	}
 
@@ -767,7 +767,7 @@ namespace panda_controllers{
 		}
 	}
 
-	void CTModOS::fillMsgLink(panda_controllers::link_params &msg_, const Eigen::VectorXd& data_) {      
+	void CTModOS::fillMsgLink(panda_mact_controller::link_params &msg_, const Eigen::VectorXd& data_) {      
 		msg_.mass = data_[0];
 		msg_.m_CoM_x = data_[1];
 		msg_.m_CoM_y = data_[2];
@@ -783,4 +783,4 @@ namespace panda_controllers{
 	}
 
 }
-PLUGINLIB_EXPORT_CLASS(panda_controllers::CTModOS, controller_interface::ControllerBase);
+PLUGINLIB_EXPORT_CLASS(panda_mact_controller::CTModOS, controller_interface::ControllerBase);

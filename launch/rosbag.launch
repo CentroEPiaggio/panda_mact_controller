@@ -2,10 +2,10 @@
 <!-- launch rosbag and command -->
 <launch>
 
-    <arg name="package"         default="panda_controllers" />
+    <arg name="package"         default="panda_mact_controller" />
     
     <!-- load -->
-	<rosparam command="load" 	file="$(find panda_controllers)/config/panda_controllers_default.yaml" />
+	<rosparam command="load" 	file="$(find panda_mact_controller)/config/panda_mact_controller_default.yaml" />
 
     <!-- flags -->
 	<arg name="controller"    	default="slotineOS" />
@@ -33,7 +33,7 @@
     <arg name="t5"          value="/joint_states"/>
     <arg name="topics"      value="$(arg t1) $(arg t2) $(arg t3) $(arg t4) $(arg t5)"/>
 
-	<arg name="bag_path"    default="$(find panda_controllers)/rosbag"/>
+	<arg name="bag_path"    default="$(find panda_mact_controller)/rosbag"/>
     <arg name="bag_name"    default="$(arg bag_path)/$(arg controller)_$(arg traj_type)_$(arg adapt)_$(arg param_off)_$(arg gains)"/>
     <arg name="duration"    default="60"/>
     
@@ -45,7 +45,7 @@
         <node pkg="$(arg package)" type="adaptiveFlag_node" name="adaptiveFlag_name" output="screen" if="$(arg flag_node)" />
     </group>
 
-    <include file="$(find panda_controllers)/launch/command.launch" if="$(arg command_node)" >
+    <include file="$(find panda_mact_controller)/launch/command.launch" if="$(arg command_node)" >
         <!-- <arg name="controller_name" value="$(arg controller)" /> -->
     </include>
 

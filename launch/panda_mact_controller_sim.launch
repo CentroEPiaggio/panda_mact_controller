@@ -12,9 +12,9 @@
 <launch>
 
 	<!-- set controller -->
-	<arg name="controller_name" 	default="slotine_controller_OS" />
+	<arg name="controller_name" 	default="computed_torque_mod_controller" />
 
-	<!-- <arg name="package" 			default="panda_controllers" /> -->
+	<!-- <arg name="package" 			default="panda_mact_controller" /> -->
 	<arg name="arm_id" 				default="panda" doc="Name of the panda robot to spawn" />
 	
 	<!-- flag -->
@@ -24,21 +24,21 @@
 
 	
 	<!-- to load yaml -->
-	<rosparam command="load" 	file="$(find panda_controllers)/config/panda_controllers_default.yaml" />
+	<rosparam command="load" 	file="$(find panda_mact_controller)/config/panda_mact_controller_default.yaml" />
 	<!-- <group ns="controller">
-		<rosparam command="load" 	file="$(find panda_controllers)/config/inertial/inertial_DH_REG.yaml" />
+		<rosparam command="load" 	file="$(find panda_mact_controller)/config/inertial/inertial_DH_REG.yaml" />
 	</group> -->
 
 	<!-- to load gazebo (and rviz) -->
-	<include file="$(find panda_controllers)/launch/gazebo/panda.launch">
-		<arg name="rviz_config" value="$(find panda_controllers)/launch/rviz/franka_marker.rviz" />
+	<include file="$(find panda_mact_controller)/launch/gazebo/panda.launch">
+		<arg name="rviz_config" value="$(find panda_mact_controller)/launch/rviz/franka_marker.rviz" />
 		<arg name="rviz" 		value="$(arg rviz)" />
 		<arg name="use_gripper" value="$(arg use_gripper)" />
 		<arg name="controller" 	value="$(arg controller_name)" />
 	</include>
 	
 	<!-- to draw trajectory on rviz -->
-	<include file="$(find panda_controllers)/launch/rviz/panda_trajectory_rviz.launch" if="$(arg rviz)" >
+	<include file="$(find panda_mact_controller)/launch/rviz/panda_trajectory_rviz.launch" if="$(arg rviz)" >
 		<arg name="controller_name" value="$(arg controller_name)" />
 	</include>
 	
@@ -46,16 +46,14 @@
 	<arg name="rosbag"				value="false" />
 	<arg name="rosbag_BS"			value="false" />
 	<arg name="rosbag_CT"			value="false" />
-	<include file="$(find panda_controllers)/launch/rosbag.launch" if="$(arg rosbag)" >
+	<include file="$(find panda_mact_controller)/launch/rosbag.launch" if="$(arg rosbag)" >
 		<arg name="controller"    	value="$(arg controller_name)" />
     	<!-- <arg name="command_node"    value="true" />
     	<arg name="flag_node"       value="true"/> -->
 	</include>
-	<!-- <include file="$(find panda_controllers)/launch/rosbag_BS.launch" if="$(arg rosbag_BS)" >
+	<include file="$(find panda_mact_controller)/launch/rosbag_BS.launch" if="$(arg rosbag_BS)" >
 		<arg name="controller_name" value="$(arg controller_name)" />
 		<arg name="clik"            value="$(arg clik)" />
-	</include> -->
-
-	<include file="$(find panda_controllers)/launch/rosbag.launch" ></include>
+	</include>
 	
 </launch>
